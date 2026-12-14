@@ -11,6 +11,8 @@ function CataloguePage() {
   const [personnages, setPersonnages] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState('');
+  const [page, setPage] = useState(1);
+  const [info, setInfo] = useState(null);
 
 useEffect(() => {
   let ignore = false;
@@ -20,10 +22,11 @@ useEffect(() => {
     setErreur('');
 
     try {
-      const data = await getCharacters(1, recherche, statut);
+      const data = await getCharacters(page, recherche, statut);
 
       if (!ignore) {
         setPersonnages(data.results);
+        setInfo(data.info);
       }
     } catch (error) {
       if (!ignore) {
@@ -41,7 +44,7 @@ useEffect(() => {
   return () => {
     ignore = true;
   };
-}, [recherche, statut]);
+}, [page, recherche, statut]);
 
   return (
     <section>
