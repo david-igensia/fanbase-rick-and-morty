@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getCharacters } from '../api';
+import { Link } from 'react-router';
 
 function CataloguePage() {
   const [recherche, setRecherche] = useState('');
@@ -73,7 +74,32 @@ useEffect(() => {
   <p role="alert">{erreur}</p>
 )}
 {!chargement && !erreur && (
-  <p>{personnages.length} personnage(s) sur cette page</p>
+  <div>
+    <p>{personnages.length} personnage(s) sur cette page</p>
+
+    {personnages.length === 0 && (
+      <p>Aucun personnage trouvé.</p>
+    )}
+
+    {personnages.map((personnage) => (
+      <article key={personnage.id}>
+        <img
+          src={personnage.image}
+          alt={personnage.name}
+          width="150"
+          height="150"
+        />
+
+        <h2>
+          <Link to={`/catalogue/${personnage.id}`}>
+            {personnage.name}
+          </Link>
+        </h2>
+
+        <p>{personnage.status} — {personnage.species}</p>
+      </article>
+    ))}
+  </div>
 )}
     </section>
   );
