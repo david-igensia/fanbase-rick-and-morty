@@ -3,6 +3,7 @@ import { getCharacters } from '../api';
 import { Link } from 'react-router';
 import Loader from '../components/Loader/Loader';
 import ErrorMessage from '../components/ErrorMessage/ErrorMessage';
+import CharacterImage from '../components/CharacterImage/CharacterImage';
 import './CataloguePage.css';
 
 function CataloguePage() {
@@ -55,7 +56,10 @@ useEffect(() => {
         id="recherche"
         type="search"
         value={recherche}
-        onChange={(event) => setRecherche(event.target.value)}
+        onChange={(event) => {
+  setRecherche(event.target.value);
+  setPage(1);
+}}
       />
 
       <p>Votre recherche : {recherche}</p>
@@ -64,7 +68,10 @@ useEffect(() => {
   <select
     id="statut"
     value={statut}
-    onChange={(event) => setStatut(event.target.value)}
+    onChange={(event) => {
+     setStatut(event.target.value);
+     setPage(1);
+}}
   >
     <option value="">Tous</option>
     <option value="alive">Vivant</option>
@@ -82,6 +89,27 @@ useEffect(() => {
 {!chargement && !erreur && (
   <div>
     <p>{personnages.length} personnage(s) sur cette page</p>
+    {info && info.pages > 0 && (
+  <nav aria-label="Pagination du catalogue">
+    <button
+      type="button"
+      disabled={!info.prev}
+      onClick={() => setPage((anciennePage) => anciennePage - 1)}
+    >
+      Précédent
+    </button>
+
+    <span> Page {page} sur {info.pages} </span>
+
+    <button
+      type="button"
+      disabled={!info.next}
+      onClick={() => setPage((anciennePage) => anciennePage + 1)}
+    >
+      Suivant
+    </button>
+  </nav>
+)}
 
     {personnages.length === 0 && (
       <p>Aucun personnage trouvé.</p>
@@ -90,11 +118,10 @@ useEffect(() => {
     <div className="catalogue-grid">
     {personnages.map((personnage) => (
       <article className="catalogue-card" key={personnage.id}>
-        <img
+        <CharacterImage
+          key={personnage.image}
           src={personnage.image}
-          alt={personnage.name}
-          width="150"
-          height="150"
+          name={personnage.name}
         />
 
         <h2>

@@ -13,8 +13,27 @@
 
 .catalogue-card img {
   max-width: 100%;
-  height: auto;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
   border-radius: 8px;
+}
+
+.catalogue-image-placeholder {
+  width: 150px;
+  max-width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--code-bg, #eee);
+  font-size: 14px;
 }
 
 .catalogue-card h2 {
