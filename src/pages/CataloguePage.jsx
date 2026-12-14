@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getCharacters } from '../api';
 import { Link } from 'react-router';
+import Loader from '../components/Loader/Loader';
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage';
+import './CataloguePage.css';
 
 function CataloguePage() {
   const [recherche, setRecherche] = useState('');
@@ -68,10 +71,10 @@ useEffect(() => {
 </div>
 
 <p>Statut sélectionné : {statut || 'tous'}</p>
-{chargement && <p>Chargement des personnages…</p>}
+{chargement && <Loader texte="Chargement des personnages…" />}
 
 {!chargement && erreur && (
-  <p role="alert">{erreur}</p>
+  <ErrorMessage message={erreur} />
 )}
 {!chargement && !erreur && (
   <div>
@@ -81,8 +84,9 @@ useEffect(() => {
       <p>Aucun personnage trouvé.</p>
     )}
 
+    <div className="catalogue-grid">
     {personnages.map((personnage) => (
-      <article key={personnage.id}>
+      <article className="catalogue-card" key={personnage.id}>
         <img
           src={personnage.image}
           alt={personnage.name}
@@ -99,6 +103,7 @@ useEffect(() => {
         <p>{personnage.status} — {personnage.species}</p>
       </article>
     ))}
+    </div>
   </div>
 )}
     </section>
