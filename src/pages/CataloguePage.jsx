@@ -48,9 +48,15 @@ useEffect(() => {
 }, [page, recherche, statut]);
 
   return (
-    <section>
+    <section className="catalogue">
+      <header className="catalogue-heading">
+      <p className="catalogue-eyebrow">L’univers Rick & Morty</p>
       <h1>Catalogue des personnages</h1>
+      <p>Explorez les personnages du multivers et découvrez leurs histoires.</p>
+      </header>
 
+      <div className="catalogue-filters">
+      <div className="catalogue-field">
       <label htmlFor="recherche">Rechercher un personnage</label>
       <input
         id="recherche"
@@ -62,8 +68,8 @@ useEffect(() => {
 }}
       />
 
-      <p>Votre recherche : {recherche}</p>
-      <div>
+      </div>
+      <div className="catalogue-field">
   <label htmlFor="statut">Statut</label>
   <select
     id="statut"
@@ -79,8 +85,8 @@ useEffect(() => {
     <option value="unknown">Inconnu</option>
   </select>
 </div>
+</div>
 
-<p>Statut sélectionné : {statut || 'tous'}</p>
 {chargement && <Loader texte="Chargement des personnages…" />}
 
 {!chargement && erreur && (
@@ -88,9 +94,10 @@ useEffect(() => {
 )}
 {!chargement && !erreur && (
   <div>
-    <p>{personnages.length} personnage(s) sur cette page</p>
+    <div className="catalogue-toolbar">
+    <p className="catalogue-count"><strong>{info?.count ?? personnages.length}</strong> personnage(s) trouvé(s)</p>
     {info && info.pages > 0 && (
-  <nav aria-label="Pagination du catalogue">
+  <nav className="catalogue-pagination" aria-label="Pagination du catalogue">
     <button
       type="button"
       disabled={!info.prev}
@@ -99,7 +106,7 @@ useEffect(() => {
       Précédent
     </button>
 
-    <span> Page {page} sur {info.pages} </span>
+    <span aria-live="polite"> Page {page} sur {info.pages} </span>
 
     <button
       type="button"
@@ -110,9 +117,10 @@ useEffect(() => {
     </button>
   </nav>
 )}
+    </div>
 
     {personnages.length === 0 && (
-      <p>Aucun personnage trouvé.</p>
+      <p className="catalogue-empty">Aucun personnage trouvé. Essayez un autre nom ou un autre statut.</p>
     )}
 
     <div className="catalogue-grid">
@@ -130,7 +138,7 @@ useEffect(() => {
           </Link>
         </h2>
 
-        <p>{personnage.status} — {personnage.species}</p>
+        <p className="catalogue-card-meta"><span className="catalogue-status" data-status={personnage.status}>{personnage.status}</span><span>{personnage.species}</span></p>
       </article>
     ))}
     </div>
