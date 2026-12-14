@@ -1,0 +1,50 @@
+.detail {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.detail-card {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+.detail-card img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.detail-image { width: 300px; max-width: 100%; flex-shrink: 0; }
+.detail-image .catalogue-image-placeholder { min-height: 250px; }
+.detail-retry { display: block; margin: 16px 0; padding: 10px 16px; cursor: pointer; }
+.fiche dd { overflow-wrap: anywhere; min-width: 0; }
+
+.detail-card h1 {
+  margin: 0 0 16px;
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.fiche dt {
+  opacity: 0.7;
+}
+
+.fiche dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .detail-card {
+    flex-direction: column;
+  }
+}
