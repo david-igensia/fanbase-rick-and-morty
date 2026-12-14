@@ -1,0 +1,12 @@
+.error {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border-left: 4px solid #c0392b;
+  border-radius: 8px;
+  background: rgba(192, 57, 43, 0.12);
+  text-align: left;
+}
+
+.error p {
+  margin: 4px 0 0;
+}
