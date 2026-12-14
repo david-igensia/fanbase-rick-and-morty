@@ -15,3 +15,25 @@ export async function getCharacter(id) {
   }
   return response.json();
 }
+export async function getCharacters(page = 1, name = '', status = '') {
+  const params = new URLSearchParams({
+    page: String(page),
+    name,
+    status,
+  });
+
+  const response = await fetch(`${API_URL}/character?${params}`);
+
+  if (response.status === 404) {
+    return {
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    };
+  }
+
+  if (!response.ok) {
+    throw new Error(`Le serveur a répondu ${response.status}`);
+  }
+
+  return response.json();
+}

@@ -1,10 +1,83 @@
+import { useEffect, useState } from 'react';
+import { getCharacters } from '../api';
+
 function CataloguePage() {
+  const [recherche, setRecherche] = useState('');
+  const [statut, setStatut] = useState('');
+  const [personnages, setPersonnages] = useState([]);
+  const [chargement, setChargement] = useState(true);
+  const [erreur, setErreur] = useState('');
+
+useEffect(() => {
+  let ignore = false;
+
+  async function chargerPersonnages() {
+    setChargement(true);
+    setErreur('');
+
+    try {
+      const data = await getCharacters(1, recherche, statut);
+
+      if (!ignore) {
+        setPersonnages(data.results);
+      }
+    } catch (error) {
+      if (!ignore) {
+        setErreur(error.message);
+      }
+    } finally {
+      if (!ignore) {
+        setChargement(false);
+      }
+    }
+  }
+
+  chargerPersonnages();
+
+  return () => {
+    ignore = true;
+  };
+}, [recherche, statut]);
+
   return (
     <section>
-      <h1>Catalogue</h1>
-      <p>La liste des personnages arrive bientôt.</p>
+      <h1>Catalogue des personnages</h1>
+
+      <label htmlFor="recherche">Rechercher un personnage</label>
+      <input
+        id="recherche"
+        type="search"
+        value={recherche}
+        onChange={(event) => setRecherche(event.target.value)}
+      />
+
+      <p>Votre recherche : {recherche}</p>
+      <div>
+  <label htmlFor="statut">Statut</label>
+  <select
+    id="statut"
+    value={statut}
+    onChange={(event) => setStatut(event.target.value)}
+  >
+    <option value="">Tous</option>
+    <option value="alive">Vivant</option>
+    <option value="dead">Mort</option>
+    <option value="unknown">Inconnu</option>
+  </select>
+</div>
+
+<p>Statut sélectionné : {statut || 'tous'}</p>
+{chargement && <p>Chargement des personnages…</p>}
+
+{!chargement && erreur && (
+  <p role="alert">{erreur}</p>
+)}
+{!chargement && !erreur && (
+  <p>{personnages.length} personnage(s) sur cette page</p>
+)}
     </section>
   );
 }
 
 export default CataloguePage;
+
