@@ -6,6 +6,8 @@
   padding: 8px 0 32px;
 }
 .catalogue-heading { padding: 16px 0 28px; }
+.catalogue-recovery { margin-top: 20px; }
+.catalogue-recovery-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .catalogue-eyebrow {
   color: var(--catalogue-accent);
   font-size: 12px;

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { getCharacter } from '../api';
 import Loader from '../components/Loader/Loader';
 import ErrorMessage from '../components/ErrorMessage/ErrorMessage';
+import CharacterImage from '../components/CharacterImage/CharacterImage';
 import './DetailPage.css';
 
 
@@ -11,14 +12,16 @@ function DetailPage() {
   const [character, setCharacter] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let ignore = false;
+    const controller = new AbortController();
     async function loadCharacter() {
       try {
         setIsLoading(true);
         setError(null);
-        const data = await getCharacter(id);
+        const data = await getCharacter(id, { signal: controller.signal });
         if (!ignore) setCharacter(data);
       } catch (err) {
         if (!ignore) setError(err.message);
@@ -27,15 +30,19 @@ function DetailPage() {
       }
     }
     loadCharacter();
-    return () => { ignore = true; };
-  }, [id]);
+    return () => { ignore = true; controller.abort(); };
+  }, [id, retry]);
 
   if (isLoading) return <Loader texte="Chargement du personnage…" />;
 
   if (error) {
     return (
       <section className="detail">
-        <ErrorMessage titre="Personnage introuvable" message={error} />
+        <ErrorMessage titre="Impossible d’afficher le personnage" message={error} />
+        <button type="button" className="detail-retry" onClick={() => {
+          setIsLoading(true);
+          setRetry((previous) => previous + 1);
+        }}>Réessayer</button>
         <Link to="/catalogue">← Retour au catalogue</Link>
       </section>
     );
@@ -45,7 +52,9 @@ function DetailPage() {
     <section className="detail">
       <Link to="/catalogue">← Retour au catalogue</Link>
       <article className="detail-card">
-        <img src={character.image} alt={character.name} />
+        <div className="detail-image">
+          <CharacterImage key={character.image} src={character.image} name={character.name} />
+        </div>
         <div>
           <h1>{character.name}</h1>
           <dl className="fiche">
@@ -62,11 +71,11 @@ function DetailPage() {
             <dt>Genre</dt>
             <dd>{character.gender}</dd>
             <dt>Origine</dt>
-            <dd>{character.origin.name}</dd>
+            <dd>{character.origin?.name ?? 'Inconnue'}</dd>
             <dt>Dernière position</dt>
-            <dd>{character.location.name}</dd>
+            <dd>{character.location?.name ?? 'Inconnue'}</dd>
             <dt>Épisodes</dt>
-            <dd>{character.episode.length}</dd>
+            <dd>{character.episode?.length ?? 0}</dd>
           </dl>
         </div>
       </article>
